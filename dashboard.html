@@ -65,7 +65,7 @@
         <h1>Дашборд поиска работы и проектов</h1>
         <p class="sub">Арт-директор / Руководитель разработки продукта (СТМ, упаковка, брендинг, маркетплейсы) · 100-300 тыс. руб.</p>
       </div>
-      <div class="updated">Обновлено: 13.12.2026 20:39 (Ижевск)</div>
+      <div class="updated">Обновлено: 13.12.2026 20:43 (Ижевск)</div>
     </div>
 
     <div class="kpis"><div class="kpi"><div class="kpi-val">0</div><div class="kpi-lbl">Всего разобрано</div></div><div class="kpi"><div class="kpi-val">0</div><div class="kpi-lbl">Отсеяно (&lt;8)</div></div><div class="kpi"><div class="kpi-val">0</div><div class="kpi-lbl">В работе (8-10)</div></div><div class="kpi"><div class="kpi-val">0</div><div class="kpi-lbl">Отправлено откликов</div></div><div class="kpi"><div class="kpi-val">0</div><div class="kpi-lbl">Скрининги / Обсуждения</div></div><div class="kpi"><div class="kpi-val">0</div><div class="kpi-lbl">Офферы / Проекты в работе</div></div></div>
@@ -82,9 +82,29 @@
     </div>
 
     <div class="card">
+      <h2>Пульс рынка и рекомендации по резюме</h2>
+      <p class="sub">Сопоставление требований из разобранных вакансий с текущим резюме и портфолио Саши — приоритетные точки усиления.</p>
+      <div class="table-wrap"><table><thead><tr><th>Приоритет</th><th>Требование рынка (закономерность)</th><th>Статус в резюме Саши</th><th>Конкретная рекомендация</th></tr></thead><tbody><tr><td>Высокий</td><td>Цифры коммерческого эффекта на карточках МП и СТМ (выручка, тиражи, рост CTR/CR)</td><td>Отражено частично (150+ товаров, сети)</td><td>Вспомнить и дописать в кейсы ZUFA/Toysberry хотя бы 2-3 цифры: тиражи партий, число SKU на сеть или рост продаж после редизайна упаковки</td></tr><tr><td>Средний</td><td>Навыки работы с нейросетями (Midjourney / Flux / генерация контента для упаковки и карточек)</td><td>Упомянуто одной строкой внизу</td><td>Если есть удачные кейсы генерации концептов/фонов через ИИ — вынести 1-2 примера в портфолио, рынок активно за это доплачивает</td></tr><tr><td>Наблюдение</td><td>Накопление массива вакансий (HH / Hirify / 8 TG-каналов)</td><td>Стартовый срез</td><td>После первых 3-5 ежедневных сборов здесь появятся реальные частотные пробелы и запросы работодателей/заказчиков</td></tr></tbody></table></div>
+    </div>
+
+    <div class="card" id="vacCard">
       <h2>Вакансии и проекты (реестр)</h2>
+      <div class="pills" style="margin-bottom:12px">
+        <button class="pill" style="border:none;cursor:pointer" onclick="filterVac('all')">Все</button>
+        <button class="pill src" style="border:none;cursor:pointer" onclick="filterVac('В работе')">В работе</button>
+        <button class="pill src" style="border:none;cursor:pointer" onclick="filterVac('Отклик')">Отклики</button>
+        <button class="pill src" style="border:none;cursor:pointer" onclick="filterVac('Отклонено')">Отсеяно</button>
+      </div>
       <div class="empty">Пока нет разобранных вакансий — первый ежедневный сбор запустится в ближайшее окно.</div>
     </div>
+    <script>
+      function filterVac(q) {
+        document.querySelectorAll('#vacCard table tbody tr').forEach(tr => {
+          if (q === 'all') { tr.style.display = ''; return; }
+          tr.style.display = tr.innerText.includes(q) ? '' : 'none';
+        });
+      }
+    </script>
 
     <div class="card">
       <h2>Входящие от Саши (бот @sasha_carreer_bot)</h2>
