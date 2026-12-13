@@ -3,269 +3,233 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Дашборд поиска — Александра Урбанович</title>
+  <title>Карьерная воронка — Александра Урбанович</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #faf8f5; --surface: #ffffff; --ink: #1c1917; --muted: #57534e;
-      --accent: #881337; --accent-soft: #fff1f2; --border: #e7e2da;
+      --bg: #0b0e14; --surface: #121722; --surface-2: #171d2b;
+      --ink: #f1f5f9; --muted: #94a3b8; --border: #232b3d;
+      --blue: #6366f1; --gold: #eab308; --green: #22c55e; --cyan: #06b6d4;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Manrope", -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px 64px; }
-    nav { background: rgba(250,248,245,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
-    .nav-inner { max-width: 1180px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-    .brand { font-family: "Cormorant Garamond", serif; font-size: 1.4rem; font-weight: 700; text-decoration: none; color: var(--ink); }
-    .nav-links { display: flex; gap: 18px; align-items: center; }
-    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
-    .nav-links a.active { color: var(--accent); }
-    .btn { padding: 9px 16px; border-radius: 999px; background: var(--accent); color: #fff !important; font-size: 0.86rem; }
-    .head { padding: 36px 0 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; }
-    h1 { font-family: "Cormorant Garamond", serif; font-size: 2.3rem; line-height: 1.1; }
-    .updated { font-size: 0.85rem; color: var(--muted); }
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 28px; }
-    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
-    .kpi-val { font-family: "Cormorant Garamond", serif; font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1.1; }
-    .kpi-lbl { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 24px; margin-bottom: 22px; }
-    .card h2 { font-family: "Cormorant Garamond", serif; font-size: 1.65rem; margin-bottom: 12px; }
-    .sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
-    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .pill { padding: 6px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.82rem; font-weight: 600; text-decoration: none; }
-    .pill.src { background: #f3efe9; color: var(--ink); }
+    body { font-family: "Inter", -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.45; }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 24px 20px 64px; }
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }
+    h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+    .sub { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
+    .tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--surface); border: 1px solid var(--border); padding: 4px; border-radius: 12px; }
+    .tab-btn { background: transparent; border: none; color: var(--muted); padding: 8px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .tab-btn.active { background: var(--surface-2); color: var(--ink); border: 1px solid #334155; }
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; margin-bottom: 16px; font-size: 0.8rem; }
+    .f-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .f-lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; margin-right: 4px; }
+    .f-btn { background: transparent; border: 1px solid transparent; color: var(--muted); padding: 5px 10px; border-radius: 7px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    .f-btn.active { background: var(--surface-2); color: var(--ink); border-color: #475569; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+    .kpi-lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 1.9rem; font-weight: 700; margin: 6px 0 4px; }
+    .kpi-sub { font-size: 0.78rem; color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+    .card-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; gap: 10px; }
+    .card h2 { font-size: 1rem; font-weight: 700; }
+    .card-note { font-size: 0.76rem; color: var(--muted); }
+    .f-row { display: grid; grid-template-columns: 165px 1fr 82px; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 0.84rem; }
+    .f-track { height: 14px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+    .f-fill { height: 100%; border-radius: 999px; }
+    .f-num { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .f-num span { color: var(--muted); font-weight: 400; font-size: 0.78rem; }
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-    td a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    td a { color: #818cf8; text-decoration: none; font-weight: 600; }
     td a:hover { text-decoration: underline; }
-    .empty { padding: 18px; background: var(--bg); border-radius: 12px; color: var(--muted); font-size: 0.9rem; }
-    .inbox-list { display: grid; gap: 10px; }
-    .inbox-item { padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); font-size: 0.88rem; }
-    .inbox-meta { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; }
-    .analytics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 22px; }
-    .bars { display: flex; align-items: flex-end; gap: 10px; height: 120px; padding-top: 10px; }
-    .bar-col { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; }
-    .bar-stack { position: relative; width: 100%; max-width: 28px; display: flex; align-items: flex-end; justify-content: center; height: 96px; }
-    .bar-all { width: 100%; background: #e7e2da; border-radius: 6px 6px 0 0; }
-    .bar-top { position: absolute; bottom: 0; width: 100%; background: var(--accent); border-radius: 6px 6px 0 0; }
-    .bar-lbl { font-size: 0.7rem; color: var(--muted); }
-    .legend { display: flex; gap: 14px; font-size: 0.76rem; color: var(--muted); margin-top: 10px; }
-    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: middle; }
-    .perf-row { display: grid; grid-template-columns: 140px 1fr 78px; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.8rem; }
-    .perf-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .perf-bar { height: 8px; background: #f3efe9; border-radius: 999px; overflow: hidden; }
-    .perf-fill { height: 100%; background: var(--accent); border-radius: 999px; }
-    .perf-num { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .rate-badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-weight: 700; font-size: 0.78rem; white-space: nowrap; }
-    .rate-badge.top { background: #fef3c7; color: #92400e; }
-    .rate-badge.good { background: var(--accent-soft); color: var(--accent); }
-    .rate-badge.low { background: #f3efe9; color: var(--muted); }
-    @media (max-width: 900px) { .analytics-grid { grid-template-columns: 1fr; } }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill { padding: 5px 11px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--ink); font-size: 0.78rem; text-decoration: none; }
+    .perf-row { display: grid; grid-template-columns: 160px 1fr 84px; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.8rem; }
+    .perf-bar { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+    .perf-fill { height: 100%; background: var(--blue); border-radius: 999px; }
+    .perf-num { text-align: right; color: var(--muted); }
+    .rate-badge { padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.76rem; white-space: nowrap; }
+    .rate-badge.top { background: rgba(234,179,8,0.16); color: #facc15; }
+    .rate-badge.good { background: rgba(99,102,241,0.18); color: #a5b4fc; }
+    .rate-badge.low { background: var(--surface-2); color: var(--muted); }
+    .inbox-list { display: grid; gap: 8px; }
+    .inbox-item { padding: 10px 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; font-size: 0.82rem; }
+    .inbox-meta { display: block; font-size: 0.72rem; color: var(--muted); margin-bottom: 3px; }
+    .empty { padding: 16px; background: var(--surface-2); border-radius: 10px; color: var(--muted); font-size: 0.84rem; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    @media (max-width: 900px) { .kpis, .grid-2 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <nav>
-    <div class="nav-inner">
-      <a class="brand" href="index.html">Александра Урбанович</a>
-      <div class="nav-links">
-        <a href="index.html">Портфолио</a>
-        <a href="dashboard.html" class="active">Дашборд</a>
-        <a class="btn" href="Sasha_Urbanovich_ArtDirector_Product.pdf" target="_blank">Резюме (PDF)</a>
-      </div>
-    </div>
-  </nav>
-
-  <div class="container">
-    <div class="head">
+  <div class="wrap">
+    <div class="topbar">
       <div>
-        <h1>Дашборд поиска работы и проектов</h1>
-        <p class="sub">Арт-директор / Руководитель разработки продукта (СТМ, упаковка, брендинг, маркетплейсы) · 100-300 тыс. руб.</p>
+        <h1>Карьерная воронка</h1>
+        <div class="sub">Александра Урбанович · Обновлено: 14.12.2026 01:05 · Цель: 150-300 тыс. руб. (от 100 тыс.)</div>
       </div>
-      <div class="updated">Обновлено: 14.12.2026 00:44 (Ижевск)</div>
+      <div class="tabs">
+        <button class="tab-btn" onclick="openTab('tab1', this)">1. Каналы и источники</button>
+        <button class="tab-btn" onclick="openTab('tab2', this)">2. Резюме и Skill-Gap</button>
+        <button class="tab-btn active" onclick="openTab('tab3', this)">3. Воронка и TickTick</button>
+      </div>
     </div>
 
-    <div class="card" id="filterBar" style="padding:16px 20px;margin-bottom:20px;">
-      <div style="display:grid;gap:10px;">
-        <div class="pills" style="margin-bottom:0;align-items:center;">
-          <span style="font-size:0.78rem;color:var(--muted);font-weight:700;margin-right:4px;">Статус:</span>
-          <button class="pill f-status" data-val="all" style="border:none;cursor:pointer" onclick="setStatus(this)">Все</button>
-          <button class="pill src f-status" data-val="В работе" style="border:none;cursor:pointer" onclick="setStatus(this)">В работе</button>
-          <button class="pill src f-status" data-val="Отклик" style="border:none;cursor:pointer" onclick="setStatus(this)">Отклики</button>
-          <button class="pill src f-status" data-val="Отклонено" style="border:none;cursor:pointer" onclick="setStatus(this)">Отсеяно</button>
-          <span style="font-size:0.78rem;color:var(--muted);font-weight:700;margin:0 4px 0 12px;">Период:</span>
-          <button class="pill f-days" data-val="0" style="border:none;cursor:pointer" onclick="setDays(this)">Все время</button>
-          <button class="pill src f-days" data-val="1" style="border:none;cursor:pointer" onclick="setDays(this)">1 день</button>
-          <button class="pill src f-days" data-val="3" style="border:none;cursor:pointer" onclick="setDays(this)">3 дня</button>
-          <button class="pill src f-days" data-val="7" style="border:none;cursor:pointer" onclick="setDays(this)">7 дней</button>
-          <button class="pill src f-days" data-val="30" style="border:none;cursor:pointer" onclick="setDays(this)">30 дней</button>
-          <span style="font-size:0.78rem;color:var(--muted);font-weight:700;margin:0 4px 0 12px;">Рейтинг:</span>
-          <button class="pill f-rate" data-val="0" style="border:none;cursor:pointer" onclick="setRate(this)">Любой</button>
-          <button class="pill src f-rate" data-val="7" style="border:none;cursor:pointer" onclick="setRate(this)">7+</button>
-          <button class="pill src f-rate" data-val="8" style="border:none;cursor:pointer" onclick="setRate(this)">8+</button>
-          <button class="pill src f-rate" data-val="9" style="border:none;cursor:pointer" onclick="setRate(this)">9+</button>
+    <div class="filter-bar">
+      <div class="f-group">
+        <span class="f-lbl">Период:</span>
+        <button class="f-btn f-days" data-val="1" onclick="setDays(this)">Сегодня</button>
+        <button class="f-btn f-days" data-val="3" onclick="setDays(this)">3 дня</button>
+        <button class="f-btn f-days" data-val="7" onclick="setDays(this)">Неделя</button>
+        <button class="f-btn f-days active" data-val="0" onclick="setDays(this)">Все время</button>
+      </div>
+      <div class="f-group">
+        <span class="f-lbl">Звезды:</span>
+        <button class="f-btn f-rate active" data-val="0" onclick="setRate(this)">Все</button>
+        <button class="f-btn f-rate" data-val="7" onclick="setRate(this)">★ 7+</button>
+        <button class="f-btn f-rate" data-val="8" onclick="setRate(this)">★ 8+</button>
+        <button class="f-btn f-rate" data-val="9" onclick="setRate(this)">★ 9+</button>
+        <label style="margin-left:8px;display:inline-flex;align-items:center;gap:4px;"><input type="checkbox" class="f-src" value="hh" checked onchange="applyFilters()"> HH</label>
+        <label style="display:inline-flex;align-items:center;gap:4px;"><input type="checkbox" class="f-src" value="hirify" checked onchange="applyFilters()"> Hirify</label>
+        <label style="display:inline-flex;align-items:center;gap:4px;"><input type="checkbox" class="f-src" value="tg" checked onchange="applyFilters()"> TG</label>
+        <label style="display:inline-flex;align-items:center;gap:4px;"><input type="checkbox" class="f-src" value="other" checked onchange="applyFilters()"> Прочие</label>
+      </div>
+    </div>
+
+    <div id="tab3" class="tab-pane active">
+      <div class="kpis">
+        <div class="kpi"><div class="kpi-lbl">Взято в работу (8+)</div><div class="kpi-val" id="kWork">0</div><div class="kpi-sub">Доска TickTick: 🎨Поиск — Саша</div></div>
+        <div class="kpi"><div class="kpi-lbl">Отклики за период</div><div class="kpi-val" id="kSent">0</div><div class="kpi-sub">Штат + проекты под ключ</div></div>
+        <div class="kpi"><div class="kpi-lbl">Ответы / Скрининги</div><div class="kpi-val" id="kResp">0</div><div class="kpi-sub">Цель конверсии: от 10%</div></div>
+        <div class="kpi"><div class="kpi-lbl">Офферы / Проекты</div><div class="kpi-val" id="kOff">0</div><div class="kpi-sub">Фокус: 150-300 тыс. руб.</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="margin-bottom:0">
+          <div class="card-head"><h2>Воронка от разбора до оффера</h2><span class="card-note">По выбранному фильтру</span></div>
+          <div class="f-row"><div>Разобрано всего</div><div class="f-track"><div class="f-fill" id="bAll" style="width:0%;background:#475569"></div></div><div class="f-num" id="nAll">0 <span>(0%)</span></div></div>
+          <div class="f-row"><div>★ Рейтинг 7+</div><div class="f-track"><div class="f-fill" id="b7" style="width:0%;background:#4f46e5"></div></div><div class="f-num" id="n7">0 <span>(0%)</span></div></div>
+          <div class="f-row"><div>Рейтинг 8+</div><div class="f-track"><div class="f-fill" id="b8" style="width:0%;background:#6366f1"></div></div><div class="f-num" id="n8">0 <span>(0%)</span></div></div>
+          <div class="f-row"><div>★ Топ 9+</div><div class="f-track"><div class="f-fill" id="b9" style="width:0%;background:#eab308"></div></div><div class="f-num" id="n9">0 <span>(0%)</span></div></div>
+          <div class="f-row"><div>Отклики отправлены</div><div class="f-track"><div class="f-fill" id="bSent" style="width:0%;background:#22c55e"></div></div><div class="f-num" id="nSent">0 <span>(0%)</span></div></div>
+          <div class="f-row"><div>Ответы / Скрининги</div><div class="f-track"><div class="f-fill" id="bResp" style="width:0%;background:#06b6d4"></div></div><div class="f-num" id="nResp">0 <span>(0%)</span></div></div>
         </div>
-        <div class="pills" style="margin-bottom:0;align-items:center;">
-          <span style="font-size:0.78rem;color:var(--muted);font-weight:700;margin-right:4px;">Источники (можно несколько):</span>
-          <label style="font-size:0.82rem;display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" class="f-src" value="hh" checked onchange="applyVacFilters()"> HH.ru</label>
-          <label style="font-size:0.82rem;display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" class="f-src" value="hirify" checked onchange="applyVacFilters()"> Hirify</label>
-          <label style="font-size:0.82rem;display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" class="f-src" value="tg" checked onchange="applyVacFilters()"> Telegram</label>
-          <label style="font-size:0.82rem;display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" class="f-src" value="other" checked onchange="applyVacFilters()"> Прочие</label>
+
+        <div class="card" style="margin-bottom:0">
+          <div class="card-head"><h2>Разбивка по категориям</h2><span class="card-note">Сравнение внутри треков</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Категория</th><th>Всего</th><th>7+ / 8+ / 9+</th><th>Отклики</th><th>Ответы</th></tr></thead>
+              <tbody><tr><td><strong>Арт-директор / Дизайн-директор</strong></td><td>0</td><td>0 / 0 / <span style="color:#f59e0b;font-weight:700">0</span></td><td>0</td><td>0</td></tr><tr><td><strong>Руководитель разработки / СТМ</strong></td><td>0</td><td>0 / 0 / <span style="color:#f59e0b;font-weight:700">0</span></td><td>0</td><td>0</td></tr><tr><td><strong>Проекты под ключ (фриланс)</strong></td><td>0</td><td>0 / 0 / <span style="color:#f59e0b;font-weight:700">0</span></td><td>0</td><td>0</td></tr></tbody>
+            </table>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="kpis" id="kpiGrid"><div class="kpi"><div class="kpi-val">0</div><div class="kpi-lbl">Всего разобрано</div></div><div class="kpi"><div class="kpi-val">0</div><div class="kpi-lbl">Отсеяно (&lt;8)</div></div><div class="kpi"><div class="kpi-val">0</div><div class="kpi-lbl">В работе (8-10)</div></div><div class="kpi"><div class="kpi-val">0</div><div class="kpi-lbl">Отправлено откликов</div></div><div class="kpi"><div class="kpi-val">0</div><div class="kpi-lbl">Скрининги / Обсуждения</div></div><div class="kpi"><div class="kpi-val">0</div><div class="kpi-lbl">Офферы / Проекты в работе</div></div></div>
-
-    <div class="analytics-grid">
-      <div class="card" id="dynCard" style="margin-bottom:0">
-        <h2>Динамика по дням</h2>
-        <div class="empty">График динамики появится после первых разборов вакансий.</div>
-      </div>
-      <div class="card" style="margin-bottom:0">
-        <h2>Успешность каналов (топ / всего)</h2>
-        <div class="perf-row">
-              <div class="perf-name">HH.ru</div>
-              <div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div>
-              <div class="perf-num">0/0 (0%)</div>
-            </div><div class="perf-row">
-              <div class="perf-name">Hirify</div>
-              <div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div>
-              <div class="perf-num">0/0 (0%)</div>
-            </div><div class="perf-row">
-              <div class="perf-name">@designhunters</div>
-              <div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div>
-              <div class="perf-num">0/0 (0%)</div>
-            </div><div class="perf-row">
-              <div class="perf-name">@vacancies_design</div>
-              <div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div>
-              <div class="perf-num">0/0 (0%)</div>
-            </div><div class="perf-row">
-              <div class="perf-name">@designer_ru</div>
-              <div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div>
-              <div class="perf-num">0/0 (0%)</div>
-            </div><div class="perf-row">
-              <div class="perf-name">@ux_jobs</div>
-              <div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div>
-              <div class="perf-num">0/0 (0%)</div>
-            </div><div class="perf-row">
-              <div class="perf-name">@brand_jobs</div>
-              <div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div>
-              <div class="perf-num">0/0 (0%)</div>
-            </div><div class="perf-row">
-              <div class="perf-name">@wb_ozon_job</div>
-              <div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div>
-              <div class="perf-num">0/0 (0%)</div>
-            </div><div class="perf-row">
-              <div class="perf-name">@marketplace_jobs</div>
-              <div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div>
-              <div class="perf-num">0/0 (0%)</div>
-            </div><div class="perf-row">
-              <div class="perf-name">@normrabota</div>
-              <div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div>
-              <div class="perf-num">0/0 (0%)</div>
-            </div>
+      <div class="card">
+        <div class="card-head"><h2>Реестр вакансий и проектов</h2><span class="card-note">Нажмите на ссылку для перехода</span></div>
+        <div id="vacTableWrap"><div class="empty">Пока нет разобранных вакансий — первый ежедневный сбор запустится в 10:00 по Ижевску.</div></div>
       </div>
     </div>
 
-    <div class="card">
-      <h2>Источники и каналы мониторинга</h2>
-      <p class="sub">Система ежедневно анализирует отдачу источников, отсекает пустые/мусорные каналы и добавляет новые. Любой TG-канал можно догрузить через бота <a href="https://t.me/sasha_carreer_bot" target="_blank">@sasha_carreer_bot</a>.</p>
-      <div class="pills">
-        <span class="pill src">HH.ru (поиск: арт-директор / СТМ / упаковка)</span>
-        <span class="pill src">Hirify (дизайн / брендинг / маркетплейсы)</span>
-        <a class="pill" href="https://t.me/designhunters" target="_blank">@designhunters</a><a class="pill" href="https://t.me/vacancies_design" target="_blank">@vacancies_design</a><a class="pill" href="https://t.me/designer_ru" target="_blank">@designer_ru</a><a class="pill" href="https://t.me/ux_jobs" target="_blank">@ux_jobs</a><a class="pill" href="https://t.me/brand_jobs" target="_blank">@brand_jobs</a><a class="pill" href="https://t.me/wb_ozon_job" target="_blank">@wb_ozon_job</a><a class="pill" href="https://t.me/marketplace_jobs" target="_blank">@marketplace_jobs</a><a class="pill" href="https://t.me/normrabota" target="_blank">@normrabota</a>
+    <div id="tab1" class="tab-pane">
+      <div class="card">
+        <div class="card-head"><h2>Активные источники мониторинга</h2><span class="card-note">Чистка мусорных каналов раз в неделю</span></div>
+        <div class="pills">
+          <span class="pill">HH.ru</span>
+          <span class="pill">Hirify</span>
+          <a class="pill" href="https://t.me/designhunters" target="_blank">@designhunters</a><a class="pill" href="https://t.me/vacancies_design" target="_blank">@vacancies_design</a><a class="pill" href="https://t.me/designer_ru" target="_blank">@designer_ru</a><a class="pill" href="https://t.me/ux_jobs" target="_blank">@ux_jobs</a><a class="pill" href="https://t.me/brand_jobs" target="_blank">@brand_jobs</a><a class="pill" href="https://t.me/wb_ozon_job" target="_blank">@wb_ozon_job</a><a class="pill" href="https://t.me/marketplace_jobs" target="_blank">@marketplace_jobs</a><a class="pill" href="https://t.me/normrabota" target="_blank">@normrabota</a>
+        </div>
+        <div class="perf-row"><div class="perf-name">HH.ru</div><div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div><div class="perf-num">0/0 (0%)</div></div><div class="perf-row"><div class="perf-name">Hirify</div><div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div><div class="perf-num">0/0 (0%)</div></div><div class="perf-row"><div class="perf-name">@designhunters</div><div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div><div class="perf-num">0/0 (0%)</div></div><div class="perf-row"><div class="perf-name">@vacancies_design</div><div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div><div class="perf-num">0/0 (0%)</div></div><div class="perf-row"><div class="perf-name">@designer_ru</div><div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div><div class="perf-num">0/0 (0%)</div></div><div class="perf-row"><div class="perf-name">@ux_jobs</div><div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div><div class="perf-num">0/0 (0%)</div></div><div class="perf-row"><div class="perf-name">@brand_jobs</div><div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div><div class="perf-num">0/0 (0%)</div></div><div class="perf-row"><div class="perf-name">@wb_ozon_job</div><div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div><div class="perf-num">0/0 (0%)</div></div><div class="perf-row"><div class="perf-name">@marketplace_jobs</div><div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div><div class="perf-num">0/0 (0%)</div></div><div class="perf-row"><div class="perf-name">@normrabota</div><div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div><div class="perf-num">0/0 (0%)</div></div>
       </div>
-      <div class="table-wrap"><table><thead><tr><th>Источник / Канал</th><th>Тематика</th><th>Статус</th><th>Постов проверено</th><th>Релевантных (8-10)</th><th>Примечание</th></tr></thead><tbody><tr><td>HH.ru</td><td>Штатные и проектные вакансии РФ/Ижевск</td><td>Активен</td><td>-</td><td>-</td><td>Арт-директор, дизайн-директор, СТМ, упаковка</td></tr><tr><td>Hirify</td><td>Агрегатор вакансий (дизайн, маркетинг, e-com)</td><td>Активен</td><td>-</td><td>-</td><td>Фильтр без IT-разработки</td></tr><tr><td>@designhunters</td><td>Design Hunters</td><td>Активен</td><td>0</td><td>0</td><td>Стартовый пул</td></tr><tr><td>@vacancies_design</td><td>Вакансии для дизайнеров</td><td>Активен</td><td>0</td><td>0</td><td>Стартовый пул</td></tr><tr><td>@designer_ru</td><td>ИЩУ_ДИЗАЙНЕРА</td><td>Активен</td><td>0</td><td>0</td><td>Стартовый пул (много проектных заказов)</td></tr><tr><td>@ux_jobs</td><td>Design Jobs</td><td>Активен</td><td>0</td><td>0</td><td>Стартовый пул</td></tr><tr><td>@brand_jobs</td><td>brandjobs</td><td>Активен</td><td>0</td><td>0</td><td>Стартовый пул</td></tr><tr><td>@wb_ozon_job</td><td>Маркетплейсы (WB, Ozon, Я.Маркет)</td><td>Активен</td><td>0</td><td>0</td><td>СТМ и карточки маркетплейсов</td></tr><tr><td>@marketplace_jobs</td><td>Селлер ищет тебя</td><td>Активен</td><td>0</td><td>0</td><td>Проекты и штат у селлеров</td></tr><tr><td>@normrabota</td><td>Норм работа</td><td>Активен</td><td>0</td><td>0</td><td>Удаленка и диджитал/бренд</td></tr></tbody></table></div>
+      <div class="card">
+        <div class="card-head"><h2>Рейтинг каналов</h2></div>
+        <div class="table-wrap"><table><thead><tr><th>Источник / Канал</th><th>Тематика</th><th>Статус</th><th>Постов проверено</th><th>Релевантных (8-10)</th><th>Примечание</th></tr></thead><tbody><tr><td>HH.ru</td><td>Штатные и проектные вакансии РФ/Ижевск</td><td>Активен</td><td>-</td><td>-</td><td>Арт-директор, дизайн-директор, СТМ, упаковка</td></tr><tr><td>Hirify</td><td>Агрегатор вакансий (дизайн, маркетинг, e-com)</td><td>Активен</td><td>-</td><td>-</td><td>Фильтр без IT-разработки</td></tr><tr><td>@designhunters</td><td>Design Hunters</td><td>Активен</td><td>0</td><td>0</td><td>Стартовый пул</td></tr><tr><td>@vacancies_design</td><td>Вакансии для дизайнеров</td><td>Активен</td><td>0</td><td>0</td><td>Стартовый пул</td></tr><tr><td>@designer_ru</td><td>ИЩУ_ДИЗАЙНЕРА</td><td>Активен</td><td>0</td><td>0</td><td>Стартовый пул (много проектных заказов)</td></tr><tr><td>@ux_jobs</td><td>Design Jobs</td><td>Активен</td><td>0</td><td>0</td><td>Стартовый пул</td></tr><tr><td>@brand_jobs</td><td>brandjobs</td><td>Активен</td><td>0</td><td>0</td><td>Стартовый пул</td></tr><tr><td>@wb_ozon_job</td><td>Маркетплейсы (WB, Ozon, Я.Маркет)</td><td>Активен</td><td>0</td><td>0</td><td>СТМ и карточки маркетплейсов</td></tr><tr><td>@marketplace_jobs</td><td>Селлер ищет тебя</td><td>Активен</td><td>0</td><td>0</td><td>Проекты и штат у селлеров</td></tr><tr><td>@normrabota</td><td>Норм работа</td><td>Активен</td><td>0</td><td>0</td><td>Удаленка и диджитал/бренд</td></tr></tbody></table></div>
+      </div>
     </div>
 
-    <div class="card">
-      <h2>Пульс рынка и рекомендации по резюме</h2>
-      <p class="sub">Сопоставление требований из разобранных вакансий с текущим резюме и портфолио Саши — приоритетные точки усиления.</p>
-      <div class="table-wrap"><table><thead><tr><th>Приоритет</th><th>Требование рынка (закономерность)</th><th>Статус в резюме Саши</th><th>Конкретная рекомендация</th></tr></thead><tbody><tr><td>Высокий</td><td>Цифры коммерческого эффекта на карточках МП и СТМ (выручка, тиражи, рост CTR/CR)</td><td>Отражено частично (150+ товаров, сети)</td><td>Вспомнить и дописать в кейсы ZUFA/Toysberry хотя бы 2-3 цифры: тиражи партий, число SKU на сеть или рост продаж после редизайна упаковки</td></tr><tr><td>Средний</td><td>Навыки работы с нейросетями (Midjourney / Flux / генерация контента для упаковки и карточек)</td><td>Упомянуто одной строкой внизу</td><td>Если есть удачные кейсы генерации концептов/фонов через ИИ — вынести 1-2 примера в портфолио, рынок активно за это доплачивает</td></tr><tr><td>Наблюдение</td><td>Накопление массива вакансий (HH / Hirify / 8 TG-каналов)</td><td>Стартовый срез</td><td>После первых 3-5 ежедневных сборов здесь появятся реальные частотные пробелы и запросы работодателей/заказчиков</td></tr></tbody></table></div>
-    </div>
-
-    <div class="card" id="vacCard">
-      <h2>Вакансии и проекты (реестр)</h2>
-      <div class="empty">Пока нет разобранных вакансий — первый ежедневный сбор запустится в ближайшее окно.</div>
-    </div>
-    <script>
-      const vacState = { status: 'all', days: 0, rate: 0 };
-      function toggleGroup(cls, activeBtn) {
-        document.querySelectorAll('.' + cls).forEach(b => {
-          b.classList.add('src');
-          if (b === activeBtn) b.classList.remove('src');
-        });
-      }
-      function setStatus(btn) { vacState.status = btn.dataset.val; toggleGroup('f-status', btn); applyVacFilters(); }
-      function setDays(btn) { vacState.days = parseInt(btn.dataset.val, 10); toggleGroup('f-days', btn); applyVacFilters(); }
-      function setRate(btn) { vacState.rate = parseInt(btn.dataset.val, 10); toggleGroup('f-rate', btn); applyVacFilters(); }
-      function detectSource(tr) {
-        const html = tr.innerHTML.toLowerCase();
-        if (html.includes('hh.ru')) return 'hh';
-        if (html.includes('hirify.me')) return 'hirify';
-        if (html.includes('t.me/')) return 'tg';
-        return 'other';
-      }
-      function applyVacFilters() {
-        const checkedSrcs = new Set(Array.from(document.querySelectorAll('.f-src:checked')).map(c => c.value));
-        const now = new Date();
-        const rows = Array.from(document.querySelectorAll('#vacCard table tbody tr'));
-        if (!rows.length) return;
-        let cntAll = 0, cntLow = 0, cntTop = 0, cntSent = 0;
-        const dayAll = {}, dayTop = {};
-        rows.forEach(tr => {
-          const cells = tr.querySelectorAll('td');
-          if (!cells.length) return;
-          let ok = true;
-          const dateStr = cells[0].innerText.trim();
-          const statusStr = cells.length > 6 ? cells[6].innerText : tr.innerText;
-          const rateVal = cells.length > 4 ? parseFloat(cells[4].innerText.replace('★', '').replace(',', '.').trim()) : NaN;
-          if (vacState.status !== 'all' && !statusStr.includes(vacState.status)) ok = false;
-          if (ok && vacState.days > 0) {
-            const d = new Date(dateStr);
-            if (!isNaN(d) && (now - d) / (1000 * 60 * 60 * 24) > vacState.days) ok = false;
-          }
-          if (ok && vacState.rate > 0 && (isNaN(rateVal) || rateVal < vacState.rate)) ok = false;
-          if (ok && !checkedSrcs.has(detectSource(tr))) ok = false;
-          tr.style.display = ok ? '' : 'none';
-          if (ok) {
-            cntAll++;
-            if (!isNaN(rateVal) && rateVal < 8) cntLow++;
-            if (!isNaN(rateVal) && rateVal >= 8) cntTop++;
-            if (statusStr.includes('Отклик')) cntSent++;
-            dayAll[dateStr] = (dayAll[dateStr] || 0) + 1;
-            if (!isNaN(rateVal) && rateVal >= 8) dayTop[dateStr] = (dayTop[dateStr] || 0) + 1;
-          }
-        });
-        const kpiVals = document.querySelectorAll('#kpiGrid .kpi-val');
-        if (kpiVals.length >= 4) {
-          kpiVals[0].innerText = cntAll;
-          kpiVals[1].innerText = cntLow;
-          kpiVals[2].innerText = cntTop;
-          kpiVals[3].innerText = cntSent;
-        }
-        const daysSorted = Object.keys(dayAll).sort().slice(-14);
-        const barsWrap = document.querySelector('#dynCard .bars');
-        if (barsWrap && daysSorted.length) {
-          const maxD = Math.max(...daysSorted.map(d => dayAll[d]), 1);
-          barsWrap.innerHTML = daysSorted.map(d => {
-            const hAll = Math.max(8, Math.round(dayAll[d] / maxD * 90));
-            const tCount = dayTop[d] || 0;
-            const hTop = tCount ? Math.max(4, Math.round(tCount / maxD * 90)) : 0;
-            return `<div class="bar-col" title="${d}: всего ${dayAll[d]}, топ: ${tCount}"><div class="bar-stack"><div class="bar-all" style="height:${hAll}px"></div><div class="bar-top" style="height:${hTop}px"></div></div><div class="bar-lbl">${d.slice(5)}</div></div>`;
-          }).join('');
-        }
-      }
-    </script>
-
-    <div class="card">
-      <h2>Входящие от Саши (бот @sasha_carreer_bot)</h2>
-      <p class="sub">Сюда попадают текстовые и голосовые сообщения, новые каналы, ссылки и запросы на правки сайта.</p>
-      <div class="inbox-list"><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:34 · Авто-обновление сайта · <em>Выложено на сайт</em></span><div>Добавлено 8 фото в Toysberry</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:34 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003440_AAM9BA.jpg (без подписи)</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:34 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003438_AAM9BA.jpg (без подписи)</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:34 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003437_AAM9BA.jpg (без подписи)</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:34 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003436_AAM9BA.jpg (без подписи)</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:34 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003435_AAM9BA.jpg (без подписи)</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:34 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003433_AAM9BA.jpg (без подписи)</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:34 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003432_AAM9BA.jpg (без подписи)</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:34 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003430_AAM9BA.jpg (без подписи)</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:32 · Авто-обновление сайта · <em>Выложено на сайт</em></span><div>Добавлено 15 фото в ZUFA</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:31 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003155_QADPQQ.jpg (без подписи)</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:31 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003153_QADPQQ.jpg (без подписи)</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:31 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003150_kAAz0E.jpg (без подписи)</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:31 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003147_QADPQQ.jpg (без подписи)</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:31 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003146_QADPQQ.jpg (без подписи)</div></div></div>
+    <div id="tab2" class="tab-pane">
+      <div class="card">
+        <div class="card-head"><h2>Пульс рынка и Skill-Gap</h2><span class="card-note">Авто-рекомендации по усилению резюме</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Приоритет</th><th>Требование рынка (закономерность)</th><th>Статус в резюме Саши</th><th>Конкретная рекомендация</th></tr></thead><tbody><tr><td>Высокий</td><td>Цифры коммерческого эффекта на карточках МП и СТМ (выручка, тиражи, рост CTR/CR)</td><td>Отражено частично (150+ товаров, сети)</td><td>Вспомнить и дописать в кейсы ZUFA/Toysberry хотя бы 2-3 цифры: тиражи партий, число SKU на сеть или рост продаж после редизайна упаковки</td></tr><tr><td>Средний</td><td>Навыки работы с нейросетями (Midjourney / Flux / генерация контента для упаковки и карточек)</td><td>Упомянуто одной строкой внизу</td><td>Если есть удачные кейсы генерации концептов/фонов через ИИ — вынести 1-2 примера в портфолио, рынок активно за это доплачивает</td></tr><tr><td>Наблюдение</td><td>Накопление массива вакансий (HH / Hirify / 8 TG-каналов)</td><td>Стартовый срез</td><td>После первых 3-5 ежедневных сборов здесь появятся реальные частотные пробелы и запросы работодателей/заказчиков</td></tr></tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Входящие из бота @sasha_carreer_bot</h2><span class="card-note">Текст, голосовые, фото</span></div>
+        <div class="inbox-list"><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:34 · Авто-обновление сайта · <em>Выложено на сайт</em></span><div>Добавлено 8 фото в Toysberry</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:34 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003440_AAM9BA.jpg (без подписи)</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:34 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003438_AAM9BA.jpg (без подписи)</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:34 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003437_AAM9BA.jpg (без подписи)</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:34 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003436_AAM9BA.jpg (без подписи)</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:34 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003435_AAM9BA.jpg (без подписи)</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:34 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003433_AAM9BA.jpg (без подписи)</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:34 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003432_AAM9BA.jpg (без подписи)</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:34 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003430_AAM9BA.jpg (без подписи)</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:32 · Авто-обновление сайта · <em>Выложено на сайт</em></span><div>Добавлено 15 фото в ZUFA</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:31 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003155_QADPQQ.jpg (без подписи)</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:31 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003153_QADPQQ.jpg (без подписи)</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:31 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003150_kAAz0E.jpg (без подписи)</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:31 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003147_QADPQQ.jpg (без подписи)</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:31 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003146_QADPQQ.jpg (без подписи)</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:31 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003144_QADPQQ.jpg (без подписи)</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:31 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003142_kAAz0E.jpg (без подписи)</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:31 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003139_QADPQQ.jpg (без подписи)</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:31 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003136_QADPQQ.jpg (без подписи)</div></div><div class="inbox-item"><span class="inbox-meta">2026-12-14 00:31 · Загружено фото · <em>Ждет указания раздела</em></span><div>assets/uploads/sasha_20261214_003131_QADPQQ.jpg (без подписи)</div></div></div>
+      </div>
     </div>
   </div>
+
+  <script>
+    const st = { days: 0, rate: 0 };
+    function openTab(id, btn) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+    function setDays(btn) {
+      st.days = parseInt(btn.dataset.val, 10);
+      document.querySelectorAll('.f-days').forEach(b => b.classList.toggle('active', b === btn));
+      applyFilters();
+    }
+    function setRate(btn) {
+      st.rate = parseInt(btn.dataset.val, 10);
+      document.querySelectorAll('.f-rate').forEach(b => b.classList.toggle('active', b === btn));
+      applyFilters();
+    }
+    function detectSrc(tr) {
+      const h = tr.innerHTML.toLowerCase();
+      if (h.includes('hh.ru')) return 'hh';
+      if (h.includes('hirify.me')) return 'hirify';
+      if (h.includes('t.me/')) return 'tg';
+      return 'other';
+    }
+    function applyFilters() {
+      const srcs = new Set(Array.from(document.querySelectorAll('.f-src:checked')).map(c => c.value));
+      const rows = Array.from(document.querySelectorAll('#vacTableWrap tbody tr'));
+      if (!rows.length) return;
+      const now = new Date();
+      let all = 0, r7 = 0, r8 = 0, r9 = 0, sent = 0, resp = 0;
+      rows.forEach(tr => {
+        const td = tr.querySelectorAll('td');
+        if (!td.length) return;
+        const dStr = td[0].innerText.trim();
+        const rate = parseFloat((td[4]?.innerText || '').replace('★','').replace(',','.')) || 0;
+        const status = td[6]?.innerText || '';
+        let ok = true;
+        if (st.days > 0) {
+          const d = new Date(dStr);
+          if (!isNaN(d) && (now - d) / 86400000 > st.days) ok = false;
+        }
+        if (ok && st.rate > 0 && rate < st.rate) ok = false;
+        if (ok && !srcs.has(detectSrc(tr))) ok = false;
+        tr.style.display = ok ? '' : 'none';
+        if (ok) {
+          all++;
+          if (rate >= 7) r7++;
+          if (rate >= 8) r8++;
+          if (rate >= 9) r9++;
+          if (status.includes('Отклик') || status.includes('Скрининг')) sent++;
+          if (status.includes('Скрининг')) resp++;
+        }
+      });
+      const p = n => all ? Math.round(n / all * 100) + '%' : '0%';
+      const w = n => (all && n) ? Math.max(4, Math.round(n / all * 100)) + '%' : '0%';
+      document.getElementById('kWork').innerText = r8;
+      document.getElementById('kSent').innerText = sent;
+      document.getElementById('kResp').innerText = resp;
+      [['All', all], ['7', r7], ['8', r8], ['9', r9], ['Sent', sent], ['Resp', resp]].forEach(([k, v]) => {
+        document.getElementById('b' + k).style.width = w(v);
+        document.getElementById('n' + k).innerHTML = `${v} <span>(${p(v)})</span>`;
+      });
+    }
+  </script>
 </body>
 </html>
