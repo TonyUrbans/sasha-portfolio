@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Дашборд поиска — Александра Урбанович</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf8f5; --surface: #ffffff; --ink: #1c1917; --muted: #57534e;
+      --accent: #881337; --accent-soft: #fff1f2; --border: #e7e2da;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Manrope", -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px 64px; }
+    nav { background: rgba(250,248,245,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
+    .nav-inner { max-width: 1180px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand { font-family: "Cormorant Garamond", serif; font-size: 1.4rem; font-weight: 700; text-decoration: none; color: var(--ink); }
+    .nav-links { display: flex; gap: 18px; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .nav-links a.active { color: var(--accent); }
+    .btn { padding: 9px 16px; border-radius: 999px; background: var(--accent); color: #fff !important; font-size: 0.86rem; }
+    .head { padding: 36px 0 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; }
+    h1 { font-family: "Cormorant Garamond", serif; font-size: 2.3rem; line-height: 1.1; }
+    .updated { font-size: 0.85rem; color: var(--muted); }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 28px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+    .kpi-val { font-family: "Cormorant Garamond", serif; font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1.1; }
+    .kpi-lbl { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 24px; margin-bottom: 22px; }
+    .card h2 { font-family: "Cormorant Garamond", serif; font-size: 1.65rem; margin-bottom: 12px; }
+    .sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .pill { padding: 6px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.82rem; font-weight: 600; text-decoration: none; }
+    .pill.src { background: #f3efe9; color: var(--ink); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    td a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    td a:hover { text-decoration: underline; }
+    .empty { padding: 18px; background: var(--bg); border-radius: 12px; color: var(--muted); font-size: 0.9rem; }
+    .inbox-list { display: grid; gap: 10px; }
+    .inbox-item { padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); font-size: 0.88rem; }
+    .inbox-meta { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a class="brand" href="index.html">Александра Урбанович</a>
+      <div class="nav-links">
+        <a href="index.html">Портфолио</a>
+        <a href="dashboard.html" class="active">Дашборд</a>
+        <a class="btn" href="Sasha_Urbanovich_ArtDirector_Product.pdf" target="_blank">Резюме (PDF)</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="head">
+      <div>
+        <h1>Дашборд поиска работы и проектов</h1>
+        <p class="sub">Арт-директор / Руководитель разработки продукта (СТМ, упаковка, брендинг, маркетплейсы) · 100-300 тыс. руб.</p>
+      </div>
+      <div class="updated">Обновлено: 13.12.2026 20:32 (Ижевск)</div>
+    </div>
+
+    <div class="kpis"><div class="kpi"><div class="kpi-val">0</div><div class="kpi-lbl">Всего разобрано</div></div><div class="kpi"><div class="kpi-val">0</div><div class="kpi-lbl">Отсеяно (&lt;8)</div></div><div class="kpi"><div class="kpi-val">0</div><div class="kpi-lbl">В работе (8-10)</div></div><div class="kpi"><div class="kpi-val">0</div><div class="kpi-lbl">Отправлено откликов</div></div><div class="kpi"><div class="kpi-val">0</div><div class="kpi-lbl">Скрининги / Обсуждения</div></div><div class="kpi"><div class="kpi-val">0</div><div class="kpi-lbl">Офферы / Проекты в работе</div></div></div>
+
+    <div class="card">
+      <h2>Источники и каналы мониторинга</h2>
+      <p class="sub">Система ежедневно анализирует отдачу источников, отсекает пустые/мусорные каналы и добавляет новые. Любой TG-канал можно догрузить через бота <a href="https://t.me/sasha_carreer_bot" target="_blank">@sasha_carreer_bot</a>.</p>
+      <div class="pills">
+        <span class="pill src">HH.ru (поиск: арт-директор / СТМ / упаковка)</span>
+        <span class="pill src">Hirify (дизайн / брендинг / маркетплейсы)</span>
+        <a class="pill" href="https://t.me/designhunters" target="_blank">@designhunters</a><a class="pill" href="https://t.me/vacancies_design" target="_blank">@vacancies_design</a><a class="pill" href="https://t.me/designer_ru" target="_blank">@designer_ru</a><a class="pill" href="https://t.me/ux_jobs" target="_blank">@ux_jobs</a><a class="pill" href="https://t.me/brand_jobs" target="_blank">@brand_jobs</a><a class="pill" href="https://t.me/wb_ozon_job" target="_blank">@wb_ozon_job</a><a class="pill" href="https://t.me/marketplace_jobs" target="_blank">@marketplace_jobs</a><a class="pill" href="https://t.me/normrabota" target="_blank">@normrabota</a>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Источник / Канал</th><th>Тематика</th><th>Статус</th><th>Постов проверено</th><th>Релевантных (8-10)</th><th>Примечание</th></tr></thead><tbody><tr><td>HH.ru</td><td>Штатные и проектные вакансии РФ/Ижевск</td><td>Активен</td><td>-</td><td>-</td><td>Арт-директор, дизайн-директор, СТМ, упаковка</td></tr><tr><td>Hirify</td><td>Агрегатор вакансий (дизайн, маркетинг, e-com)</td><td>Активен</td><td>-</td><td>-</td><td>Фильтр без IT-разработки</td></tr><tr><td>@designhunters</td><td>Design Hunters</td><td>Активен</td><td>0</td><td>0</td><td>Стартовый пул</td></tr><tr><td>@vacancies_design</td><td>Вакансии для дизайнеров</td><td>Активен</td><td>0</td><td>0</td><td>Стартовый пул</td></tr><tr><td>@designer_ru</td><td>ИЩУ_ДИЗАЙНЕРА</td><td>Активен</td><td>0</td><td>0</td><td>Стартовый пул (много проектных заказов)</td></tr><tr><td>@ux_jobs</td><td>Design Jobs</td><td>Активен</td><td>0</td><td>0</td><td>Стартовый пул</td></tr><tr><td>@brand_jobs</td><td>brandjobs</td><td>Активен</td><td>0</td><td>0</td><td>Стартовый пул</td></tr><tr><td>@wb_ozon_job</td><td>Маркетплейсы (WB, Ozon, Я.Маркет)</td><td>Активен</td><td>0</td><td>0</td><td>СТМ и карточки маркетплейсов</td></tr><tr><td>@marketplace_jobs</td><td>Селлер ищет тебя</td><td>Активен</td><td>0</td><td>0</td><td>Проекты и штат у селлеров</td></tr><tr><td>@normrabota</td><td>Норм работа</td><td>Активен</td><td>0</td><td>0</td><td>Удаленка и диджитал/бренд</td></tr></tbody></table></div>
+    </div>
+
+    <div class="card">
+      <h2>Вакансии и проекты (реестр)</h2>
+      <div class="empty">Пока нет разобранных вакансий — первый ежедневный сбор запустится в ближайшее окно.</div>
+    </div>
+
+    <div class="card">
+      <h2>Входящие от Саши (бот @sasha_carreer_bot)</h2>
+      <p class="sub">Сюда попадают текстовые и голосовые сообщения, новые каналы, ссылки и запросы на правки сайта.</p>
+      <div class="empty">Сообщений от Саши через бота пока нет.</div>
+    </div>
+  </div>
+</body>
+</html>
