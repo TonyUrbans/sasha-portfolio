@@ -6,65 +6,74 @@
   <title>Карьерная воронка — Александра Урбанович</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0e14; --surface: #121722; --surface-2: #171d2b;
-      --ink: #f1f5f9; --muted: #94a3b8; --border: #232b3d;
-      --blue: #6366f1; --gold: #eab308; --green: #22c55e; --cyan: #06b6d4;
+      --bg: #faf8f5; --surface: #ffffff; --surface-2: #f3efe9;
+      --ink: #1c1917; --muted: #57534e; --border: #e7e2da;
+      --accent: #881337; --accent-soft: #fff1f2; --gold: #b45309; --green: #15803d;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Inter", -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.45; }
-    .wrap { max-width: 1220px; margin: 0 auto; padding: 24px 20px 64px; }
+    body { font-family: "Manrope", -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.45; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 24px 20px 64px; }
     .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }
-    h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
-    .sub { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
-    .tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--surface); border: 1px solid var(--border); padding: 4px; border-radius: 12px; }
-    .tab-btn { background: transparent; border: none; color: var(--muted); padding: 8px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
-    .tab-btn.active { background: var(--surface-2); color: var(--ink); border: 1px solid #334155; }
-    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; margin-bottom: 16px; font-size: 0.8rem; }
+    h1 { font-family: "Cormorant Garamond", serif; font-size: 2.15rem; font-weight: 700; line-height: 1.05; }
+    .sub { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+    .tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--surface); border: 1px solid var(--border); padding: 4px; border-radius: 14px; }
+    .tab-btn { background: transparent; border: none; color: var(--muted); padding: 8px 14px; border-radius: 10px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .tab-btn.active { background: var(--accent); color: #fff; }
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; margin-bottom: 16px; font-size: 0.82rem; }
     .f-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .f-lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; margin-right: 4px; }
-    .f-btn { background: transparent; border: 1px solid transparent; color: var(--muted); padding: 5px 10px; border-radius: 7px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
-    .f-btn.active { background: var(--surface-2); color: var(--ink); border-color: #475569; }
-    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
-    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
-    .kpi-lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
-    .kpi-val { font-size: 1.9rem; font-weight: 700; margin: 6px 0 4px; }
+    .f-btn { background: transparent; border: 1px solid transparent; color: var(--muted); padding: 5px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .f-btn.active { background: var(--accent-soft); color: var(--accent); border-color: rgba(136,19,55,0.25); }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; }
+    .kpi-lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-family: "Cormorant Garamond", serif; font-size: 2.1rem; font-weight: 700; color: var(--accent); line-height: 1.05; margin: 4px 0; }
     .kpi-sub { font-size: 0.78rem; color: var(--muted); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
-    .card-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; gap: 10px; }
-    .card h2 { font-size: 1rem; font-weight: 700; }
-    .card-note { font-size: 0.76rem; color: var(--muted); }
-    .f-row { display: grid; grid-template-columns: 165px 1fr 82px; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 0.84rem; }
-    .f-track { height: 14px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; margin-bottom: 16px; }
+    .card-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; gap: 10px; }
+    .card h2 { font-family: "Cormorant Garamond", serif; font-size: 1.55rem; font-weight: 700; }
+    .card-note { font-size: 0.78rem; color: var(--muted); }
+    .f-row { display: grid; grid-template-columns: 165px 1fr 82px; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 0.84rem; }
+    .f-track { height: 12px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
     .f-fill { height: 100%; border-radius: 999px; }
-    .f-num { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .f-num { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
     .f-num span { color: var(--muted); font-weight: 400; font-size: 0.78rem; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
-    td a { color: #818cf8; text-decoration: none; font-weight: 600; }
-    td a:hover { text-decoration: underline; }
-    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .pill { padding: 5px 11px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--ink); font-size: 0.78rem; text-decoration: none; }
+    .bars { display: flex; align-items: flex-end; gap: 10px; height: 118px; padding-top: 8px; }
+    .bar-col { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; }
+    .bar-stack { position: relative; width: 100%; max-width: 28px; display: flex; align-items: flex-end; justify-content: center; height: 96px; }
+    .bar-all { width: 100%; background: #e7e2da; border-radius: 6px 6px 0 0; }
+    .bar-top { position: absolute; bottom: 0; width: 100%; background: var(--accent); border-radius: 6px 6px 0 0; }
+    .bar-lbl { font-size: 0.7rem; color: var(--muted); }
+    .legend { display: flex; gap: 14px; font-size: 0.76rem; color: var(--muted); margin-top: 10px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: middle; }
     .perf-row { display: grid; grid-template-columns: 160px 1fr 84px; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.8rem; }
     .perf-bar { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
-    .perf-fill { height: 100%; background: var(--blue); border-radius: 999px; }
+    .perf-fill { height: 100%; background: var(--accent); border-radius: 999px; }
     .perf-num { text-align: right; color: var(--muted); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    td a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    td a:hover { text-decoration: underline; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill { padding: 6px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.8rem; font-weight: 600; text-decoration: none; }
+    .pill.src { background: var(--surface-2); color: var(--ink); }
     .rate-badge { padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.76rem; white-space: nowrap; }
-    .rate-badge.top { background: rgba(234,179,8,0.16); color: #facc15; }
-    .rate-badge.good { background: rgba(99,102,241,0.18); color: #a5b4fc; }
+    .rate-badge.top { background: #fef3c7; color: #92400e; }
+    .rate-badge.good { background: var(--accent-soft); color: var(--accent); }
     .rate-badge.low { background: var(--surface-2); color: var(--muted); }
     .inbox-list { display: grid; gap: 8px; }
-    .inbox-item { padding: 10px 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; font-size: 0.82rem; }
-    .inbox-meta { display: block; font-size: 0.72rem; color: var(--muted); margin-bottom: 3px; }
-    .empty { padding: 16px; background: var(--surface-2); border-radius: 10px; color: var(--muted); font-size: 0.84rem; }
+    .inbox-item { padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; font-size: 0.84rem; }
+    .inbox-meta { display: block; font-size: 0.74rem; color: var(--muted); margin-bottom: 3px; }
+    .empty { padding: 16px; background: var(--bg); border-radius: 10px; color: var(--muted); font-size: 0.86rem; }
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
-    @media (max-width: 900px) { .kpis, .grid-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .kpis, .grid-2 { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body>
@@ -72,7 +81,7 @@
     <div class="topbar">
       <div>
         <h1>Карьерная воронка</h1>
-        <div class="sub">Александра Урбанович · Обновлено: 14.12.2026 01:05 · Цель: 150-300 тыс. руб. (от 100 тыс.)</div>
+        <div class="sub">Александра Урбанович · Обновлено: 14.12.2026 01:12 · <a href="index.html" style="color:var(--accent);font-weight:600;text-decoration:none;">Портфолио</a> · <a href="Sasha_Urbanovich_ArtDirector_Product.pdf" target="_blank" style="color:var(--accent);font-weight:600;text-decoration:none;">Резюме PDF</a></div>
       </div>
       <div class="tabs">
         <button class="tab-btn" onclick="openTab('tab1', this)">1. Каналы и источники</button>
@@ -113,22 +122,27 @@
       <div class="grid-2">
         <div class="card" style="margin-bottom:0">
           <div class="card-head"><h2>Воронка от разбора до оффера</h2><span class="card-note">По выбранному фильтру</span></div>
-          <div class="f-row"><div>Разобрано всего</div><div class="f-track"><div class="f-fill" id="bAll" style="width:0%;background:#475569"></div></div><div class="f-num" id="nAll">0 <span>(0%)</span></div></div>
-          <div class="f-row"><div>★ Рейтинг 7+</div><div class="f-track"><div class="f-fill" id="b7" style="width:0%;background:#4f46e5"></div></div><div class="f-num" id="n7">0 <span>(0%)</span></div></div>
-          <div class="f-row"><div>Рейтинг 8+</div><div class="f-track"><div class="f-fill" id="b8" style="width:0%;background:#6366f1"></div></div><div class="f-num" id="n8">0 <span>(0%)</span></div></div>
-          <div class="f-row"><div>★ Топ 9+</div><div class="f-track"><div class="f-fill" id="b9" style="width:0%;background:#eab308"></div></div><div class="f-num" id="n9">0 <span>(0%)</span></div></div>
-          <div class="f-row"><div>Отклики отправлены</div><div class="f-track"><div class="f-fill" id="bSent" style="width:0%;background:#22c55e"></div></div><div class="f-num" id="nSent">0 <span>(0%)</span></div></div>
-          <div class="f-row"><div>Ответы / Скрининги</div><div class="f-track"><div class="f-fill" id="bResp" style="width:0%;background:#06b6d4"></div></div><div class="f-num" id="nResp">0 <span>(0%)</span></div></div>
+          <div class="f-row"><div>Разобрано всего</div><div class="f-track"><div class="f-fill" id="bAll" style="width:0%;background:#a8a29e"></div></div><div class="f-num" id="nAll">0 <span>(0%)</span></div></div>
+          <div class="f-row"><div>★ Рейтинг 7+</div><div class="f-track"><div class="f-fill" id="b7" style="width:0%;background:#be123c"></div></div><div class="f-num" id="n7">0 <span>(0%)</span></div></div>
+          <div class="f-row"><div>Рейтинг 8+</div><div class="f-track"><div class="f-fill" id="b8" style="width:0%;background:#881337"></div></div><div class="f-num" id="n8">0 <span>(0%)</span></div></div>
+          <div class="f-row"><div>★ Топ 9+</div><div class="f-track"><div class="f-fill" id="b9" style="width:0%;background:#d97706"></div></div><div class="f-num" id="n9">0 <span>(0%)</span></div></div>
+          <div class="f-row"><div>Отклики отправлены</div><div class="f-track"><div class="f-fill" id="bSent" style="width:0%;background:#15803d"></div></div><div class="f-num" id="nSent">0 <span>(0%)</span></div></div>
+          <div class="f-row"><div>Ответы / Скрининги</div><div class="f-track"><div class="f-fill" id="bResp" style="width:0%;background:#0369a1"></div></div><div class="f-num" id="nResp">0 <span>(0%)</span></div></div>
         </div>
 
-        <div class="card" style="margin-bottom:0">
-          <div class="card-head"><h2>Разбивка по категориям</h2><span class="card-note">Сравнение внутри треков</span></div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Категория</th><th>Всего</th><th>7+ / 8+ / 9+</th><th>Отклики</th><th>Ответы</th></tr></thead>
-              <tbody><tr><td><strong>Арт-директор / Дизайн-директор</strong></td><td>0</td><td>0 / 0 / <span style="color:#f59e0b;font-weight:700">0</span></td><td>0</td><td>0</td></tr><tr><td><strong>Руководитель разработки / СТМ</strong></td><td>0</td><td>0 / 0 / <span style="color:#f59e0b;font-weight:700">0</span></td><td>0</td><td>0</td></tr><tr><td><strong>Проекты под ключ (фриланс)</strong></td><td>0</td><td>0 / 0 / <span style="color:#f59e0b;font-weight:700">0</span></td><td>0</td><td>0</td></tr></tbody>
-            </table>
-          </div>
+        <div class="card" id="dynCard" style="margin-bottom:0">
+          <div class="card-head"><h2>Динамика по дням</h2><span class="card-note">Всего vs Топ (8-10)</span></div>
+          <div class="empty">График динамики появится после первых ежедневных сборов (запуск в 10:00 по Ижевску).</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Разбивка по категориям</h2><span class="card-note">Сравнение внутри треков</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Категория</th><th>Всего</th><th>7+ / 8+ / 9+</th><th>Отклики</th><th>Ответы</th></tr></thead>
+            <tbody><tr><td><strong>Арт-директор / Дизайн-директор</strong></td><td>0</td><td>0 / 0 / <span style="color:#881337;font-weight:700">0</span></td><td>0</td><td>0</td></tr><tr><td><strong>Руководитель разработки / СТМ</strong></td><td>0</td><td>0 / 0 / <span style="color:#881337;font-weight:700">0</span></td><td>0</td><td>0</td></tr><tr><td><strong>Проекты под ключ (фриланс)</strong></td><td>0</td><td>0 / 0 / <span style="color:#881337;font-weight:700">0</span></td><td>0</td><td>0</td></tr></tbody>
+          </table>
         </div>
       </div>
 
@@ -140,10 +154,10 @@
 
     <div id="tab1" class="tab-pane">
       <div class="card">
-        <div class="card-head"><h2>Активные источники мониторинга</h2><span class="card-note">Чистка мусорных каналов раз в неделю</span></div>
+        <div class="card-head"><h2>Успешность и список источников</h2><span class="card-note">Чистка мусорных каналов раз в неделю</span></div>
         <div class="pills">
-          <span class="pill">HH.ru</span>
-          <span class="pill">Hirify</span>
+          <span class="pill src">HH.ru</span>
+          <span class="pill src">Hirify</span>
           <a class="pill" href="https://t.me/designhunters" target="_blank">@designhunters</a><a class="pill" href="https://t.me/vacancies_design" target="_blank">@vacancies_design</a><a class="pill" href="https://t.me/designer_ru" target="_blank">@designer_ru</a><a class="pill" href="https://t.me/ux_jobs" target="_blank">@ux_jobs</a><a class="pill" href="https://t.me/brand_jobs" target="_blank">@brand_jobs</a><a class="pill" href="https://t.me/wb_ozon_job" target="_blank">@wb_ozon_job</a><a class="pill" href="https://t.me/marketplace_jobs" target="_blank">@marketplace_jobs</a><a class="pill" href="https://t.me/normrabota" target="_blank">@normrabota</a>
         </div>
         <div class="perf-row"><div class="perf-name">HH.ru</div><div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div><div class="perf-num">0/0 (0%)</div></div><div class="perf-row"><div class="perf-name">Hirify</div><div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div><div class="perf-num">0/0 (0%)</div></div><div class="perf-row"><div class="perf-name">@designhunters</div><div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div><div class="perf-num">0/0 (0%)</div></div><div class="perf-row"><div class="perf-name">@vacancies_design</div><div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div><div class="perf-num">0/0 (0%)</div></div><div class="perf-row"><div class="perf-name">@designer_ru</div><div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div><div class="perf-num">0/0 (0%)</div></div><div class="perf-row"><div class="perf-name">@ux_jobs</div><div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div><div class="perf-num">0/0 (0%)</div></div><div class="perf-row"><div class="perf-name">@brand_jobs</div><div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div><div class="perf-num">0/0 (0%)</div></div><div class="perf-row"><div class="perf-name">@wb_ozon_job</div><div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div><div class="perf-num">0/0 (0%)</div></div><div class="perf-row"><div class="perf-name">@marketplace_jobs</div><div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div><div class="perf-num">0/0 (0%)</div></div><div class="perf-row"><div class="perf-name">@normrabota</div><div class="perf-bar"><div class="perf-fill" style="width:0%"></div></div><div class="perf-num">0/0 (0%)</div></div>
@@ -197,6 +211,7 @@
       if (!rows.length) return;
       const now = new Date();
       let all = 0, r7 = 0, r8 = 0, r9 = 0, sent = 0, resp = 0;
+      const dayAll = {}, dayTop = {};
       rows.forEach(tr => {
         const td = tr.querySelectorAll('td');
         if (!td.length) return;
@@ -218,6 +233,8 @@
           if (rate >= 9) r9++;
           if (status.includes('Отклик') || status.includes('Скрининг')) sent++;
           if (status.includes('Скрининг')) resp++;
+          dayAll[dStr] = (dayAll[dStr] || 0) + 1;
+          if (rate >= 8) dayTop[dStr] = (dayTop[dStr] || 0) + 1;
         }
       });
       const p = n => all ? Math.round(n / all * 100) + '%' : '0%';
@@ -229,6 +246,17 @@
         document.getElementById('b' + k).style.width = w(v);
         document.getElementById('n' + k).innerHTML = `${v} <span>(${p(v)})</span>`;
       });
+      const daysSorted = Object.keys(dayAll).sort().slice(-14);
+      const barsWrap = document.querySelector('#dynCard .bars');
+      if (barsWrap && daysSorted.length) {
+        const maxD = Math.max(...daysSorted.map(d => dayAll[d]), 1);
+        barsWrap.innerHTML = daysSorted.map(d => {
+          const hAll = Math.max(8, Math.round(dayAll[d] / maxD * 90));
+          const tCount = dayTop[d] || 0;
+          const hTop = tCount ? Math.max(4, Math.round(tCount / maxD * 90)) : 0;
+          return `<div class="bar-col" title="${d}: всего ${dayAll[d]}, топ: ${tCount}"><div class="bar-stack"><div class="bar-all" style="height:${hAll}px"></div><div class="bar-top" style="height:${hTop}px"></div></div><div class="bar-lbl">${d.slice(5)}</div></div>`;
+        }).join('');
+      }
     }
   </script>
 </body>
