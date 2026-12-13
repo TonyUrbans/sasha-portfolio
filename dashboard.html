@@ -65,7 +65,7 @@
         <h1>Дашборд поиска работы и проектов</h1>
         <p class="sub">Арт-директор / Руководитель разработки продукта (СТМ, упаковка, брендинг, маркетплейсы) · 100-300 тыс. руб.</p>
       </div>
-      <div class="updated">Обновлено: 13.12.2026 20:43 (Ижевск)</div>
+      <div class="updated">Обновлено: 13.12.2026 20:49 (Ижевск)</div>
     </div>
 
     <div class="kpis"><div class="kpi"><div class="kpi-val">0</div><div class="kpi-lbl">Всего разобрано</div></div><div class="kpi"><div class="kpi-val">0</div><div class="kpi-lbl">Отсеяно (&lt;8)</div></div><div class="kpi"><div class="kpi-val">0</div><div class="kpi-lbl">В работе (8-10)</div></div><div class="kpi"><div class="kpi-val">0</div><div class="kpi-lbl">Отправлено откликов</div></div><div class="kpi"><div class="kpi-val">0</div><div class="kpi-lbl">Скрининги / Обсуждения</div></div><div class="kpi"><div class="kpi-val">0</div><div class="kpi-lbl">Офферы / Проекты в работе</div></div></div>
@@ -89,19 +89,76 @@
 
     <div class="card" id="vacCard">
       <h2>Вакансии и проекты (реестр)</h2>
-      <div class="pills" style="margin-bottom:12px">
-        <button class="pill" style="border:none;cursor:pointer" onclick="filterVac('all')">Все</button>
-        <button class="pill src" style="border:none;cursor:pointer" onclick="filterVac('В работе')">В работе</button>
-        <button class="pill src" style="border:none;cursor:pointer" onclick="filterVac('Отклик')">Отклики</button>
-        <button class="pill src" style="border:none;cursor:pointer" onclick="filterVac('Отклонено')">Отсеяно</button>
+      <div style="display:grid;gap:10px;margin-bottom:14px;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:14px;">
+        <div class="pills" style="margin-bottom:0;align-items:center;">
+          <span style="font-size:0.78rem;color:var(--muted);font-weight:700;margin-right:4px;">Статус:</span>
+          <button class="pill f-status" data-val="all" style="border:none;cursor:pointer" onclick="setStatus(this)">Все</button>
+          <button class="pill src f-status" data-val="В работе" style="border:none;cursor:pointer" onclick="setStatus(this)">В работе</button>
+          <button class="pill src f-status" data-val="Отклик" style="border:none;cursor:pointer" onclick="setStatus(this)">Отклики</button>
+          <button class="pill src f-status" data-val="Отклонено" style="border:none;cursor:pointer" onclick="setStatus(this)">Отсеяно</button>
+        </div>
+        <div class="pills" style="margin-bottom:0;align-items:center;">
+          <span style="font-size:0.78rem;color:var(--muted);font-weight:700;margin-right:4px;">Период:</span>
+          <button class="pill f-days" data-val="0" style="border:none;cursor:pointer" onclick="setDays(this)">Все время</button>
+          <button class="pill src f-days" data-val="1" style="border:none;cursor:pointer" onclick="setDays(this)">1 день</button>
+          <button class="pill src f-days" data-val="3" style="border:none;cursor:pointer" onclick="setDays(this)">3 дня</button>
+          <button class="pill src f-days" data-val="7" style="border:none;cursor:pointer" onclick="setDays(this)">7 дней</button>
+          <button class="pill src f-days" data-val="30" style="border:none;cursor:pointer" onclick="setDays(this)">30 дней</button>
+          <span style="font-size:0.78rem;color:var(--muted);font-weight:700;margin:0 4px 0 12px;">Рейтинг:</span>
+          <button class="pill f-rate" data-val="0" style="border:none;cursor:pointer" onclick="setRate(this)">Любой</button>
+          <button class="pill src f-rate" data-val="7" style="border:none;cursor:pointer" onclick="setRate(this)">7+</button>
+          <button class="pill src f-rate" data-val="8" style="border:none;cursor:pointer" onclick="setRate(this)">8+</button>
+          <button class="pill src f-rate" data-val="9" style="border:none;cursor:pointer" onclick="setRate(this)">9+</button>
+        </div>
+        <div class="pills" style="margin-bottom:0;align-items:center;">
+          <span style="font-size:0.78rem;color:var(--muted);font-weight:700;margin-right:4px;">Источники (можно несколько):</span>
+          <label style="font-size:0.82rem;display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" class="f-src" value="hh" checked onchange="applyVacFilters()"> HH.ru</label>
+          <label style="font-size:0.82rem;display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" class="f-src" value="hirify" checked onchange="applyVacFilters()"> Hirify</label>
+          <label style="font-size:0.82rem;display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" class="f-src" value="tg" checked onchange="applyVacFilters()"> Telegram</label>
+          <label style="font-size:0.82rem;display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" class="f-src" value="other" checked onchange="applyVacFilters()"> Прочие</label>
+        </div>
       </div>
       <div class="empty">Пока нет разобранных вакансий — первый ежедневный сбор запустится в ближайшее окно.</div>
     </div>
     <script>
-      function filterVac(q) {
+      const vacState = { status: 'all', days: 0, rate: 0 };
+      function toggleGroup(cls, activeBtn) {
+        document.querySelectorAll('.' + cls).forEach(b => {
+          b.classList.add('src');
+          if (b === activeBtn) b.classList.remove('src');
+        });
+      }
+      function setStatus(btn) { vacState.status = btn.dataset.val; toggleGroup('f-status', btn); applyVacFilters(); }
+      function setDays(btn) { vacState.days = parseInt(btn.dataset.val, 10); toggleGroup('f-days', btn); applyVacFilters(); }
+      function setRate(btn) { vacState.rate = parseInt(btn.dataset.val, 10); toggleGroup('f-rate', btn); applyVacFilters(); }
+      function detectSource(tr) {
+        const html = tr.innerHTML.toLowerCase();
+        if (html.includes('hh.ru')) return 'hh';
+        if (html.includes('hirify.me')) return 'hirify';
+        if (html.includes('t.me/')) return 'tg';
+        return 'other';
+      }
+      function applyVacFilters() {
+        const checkedSrcs = new Set(Array.from(document.querySelectorAll('.f-src:checked')).map(c => c.value));
+        const now = new Date();
         document.querySelectorAll('#vacCard table tbody tr').forEach(tr => {
-          if (q === 'all') { tr.style.display = ''; return; }
-          tr.style.display = tr.innerText.includes(q) ? '' : 'none';
+          const cells = tr.querySelectorAll('td');
+          if (!cells.length) return;
+          let ok = true;
+          if (vacState.status !== 'all' && !tr.innerText.includes(vacState.status)) ok = false;
+          if (ok && vacState.days > 0) {
+            const d = new Date(cells[0].innerText.trim());
+            if (!isNaN(d)) {
+              const diffDays = (now - d) / (1000 * 60 * 60 * 24);
+              if (diffDays > vacState.days) ok = false;
+            }
+          }
+          if (ok && vacState.rate > 0 && cells.length > 4) {
+            const r = parseFloat(cells[4].innerText.replace(',', '.'));
+            if (isNaN(r) || r < vacState.rate) ok = false;
+          }
+          if (ok && !checkedSrcs.has(detectSource(tr))) ok = false;
+          tr.style.display = ok ? '' : 'none';
         });
       }
     </script>
