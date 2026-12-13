@@ -96,11 +96,18 @@
     .strip { padding: 22px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--surface); }
     .strip-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
     .strip-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
-    .logos { display: flex; flex-wrap: wrap; gap: 10px; }
-    .logo-pill {
-      padding: 6px 14px; border-radius: 999px; background: var(--bg);
-      border: 1px solid var(--border); font-size: 0.84rem; font-weight: 600; color: var(--ink);
+    .logos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; width: 100%; }
+    .brand-card {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 14px; border-radius: 14px; background: var(--bg);
+      border: 1px solid var(--border); transition: transform .2s, box-shadow .2s;
     }
+    .brand-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(28,25,23,0.06); }
+    .brand-mark { width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 800; font-size: 0.82rem; }
+    .brand-info { min-width: 0; }
+    .brand-name { font-weight: 700; font-size: 0.88rem; color: var(--ink); line-height: 1.15; }
+    .brand-sub { font-size: 0.72rem; color: var(--muted); }
+    @media (max-width: 900px) { .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
     /* Sections */
     section { padding: 64px 0; }
@@ -248,17 +255,53 @@
   </header>
 
   <div class="strip">
-    <div class="container strip-inner">
-      <div class="strip-title">Сети, СТМ и лицензии в опыте</div>
+    <div class="container">
+      <div class="strip-title" style="margin-bottom:14px;">Сети, СТМ и лицензии в опыте</div>
       <div class="logos">
-        <span class="logo-pill">Детский Мир</span>
-        <span class="logo-pill">Лента</span>
-        <span class="logo-pill">Чижик</span>
-        <span class="logo-pill">Kari Kids (СТМ)</span>
-        <span class="logo-pill">Фамилия</span>
-        <span class="logo-pill">FRANK by БАСТА</span>
-        <span class="logo-pill">Три кота</span>
-        <span class="logo-pill">Цветняшки</span>
+        <div class="brand-card">
+          <div class="brand-mark" style="background:#0073e6;color:#fff;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="8" height="8" rx="2" fill="#ffd400"/><rect x="13" y="4" width="8" height="8" rx="2" fill="#ff3b30"/><rect x="3" y="14" width="18" height="6" rx="2" fill="#fff"/></svg>
+          </div>
+          <div class="brand-info"><div class="brand-name">Детский мир</div><div class="brand-sub">Федеральная сеть</div></div>
+        </div>
+        <div class="brand-card">
+          <div class="brand-mark" style="background:#003b95;color:#ffd200;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" fill="#ffd200"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" stroke="#ffd200" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="brand-info"><div class="brand-name">ЛЕНТА</div><div class="brand-sub">Федеральный ритейл</div></div>
+        </div>
+        <div class="brand-card">
+          <div class="brand-mark" style="background:#ffdd00;color:#18181b;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" fill="#18181b"/><path d="M9 11l6-2-2 6-4-4z" fill="#ffdd00"/></svg>
+          </div>
+          <div class="brand-info"><div class="brand-name">Чижик</div><div class="brand-sub">Линейки СТМ и полка</div></div>
+        </div>
+        <div class="brand-card">
+          <div class="brand-mark" style="background:#a21caf;color:#fff;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><text x="3" y="16" fill="#fff" font-size="11" font-weight="800" font-family="sans-serif">kari</text></svg>
+          </div>
+          <div class="brand-info"><div class="brand-name">Kari Kids (Smart Kids)</div><div class="brand-sub">Разработка СТМ</div></div>
+        </div>
+        <div class="brand-card">
+          <div class="brand-mark" style="background:#e11d48;color:#fff;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 5h10v3h-6v3h5v3h-5v5H7V5z" fill="#fff"/></svg>
+          </div>
+          <div class="brand-info"><div class="brand-name">Familia</div><div class="brand-sub">Off-price сеть</div></div>
+        </div>
+        <div class="brand-card">
+          <div class="brand-mark" style="background:#18181b;color:#f59e0b;border:1px solid #f59e0b;">FB</div>
+          <div class="brand-info"><div class="brand-name">FRANK by БАСТА</div><div class="brand-sub">Коллаборация и поставки</div></div>
+        </div>
+        <div class="brand-card">
+          <div class="brand-mark" style="background:#f97316;color:#fff;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 9l2-4 3 3h4l3-3 2 4v7a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9z" fill="#fff"/></svg>
+          </div>
+          <div class="brand-info"><div class="brand-name">Три Кота</div><div class="brand-sub">Лицензионные серии</div></div>
+        </div>
+        <div class="brand-card">
+          <div class="brand-mark" style="background:linear-gradient(135deg,#ec4899,#8b5cf6,#06b6d4);color:#fff;">ЦВ</div>
+          <div class="brand-info"><div class="brand-name">Цветняшки</div><div class="brand-sub">Лицензионные серии</div></div>
+        </div>
       </div>
     </div>
   </div>
