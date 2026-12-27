@@ -82,12 +82,12 @@
     <div class="topbar">
       <div>
         <h1>Карьерная воронка</h1>
-        <div class="sub">Александра Урбанович · Обновлено: 27.12.2026 10:17 · <a href="index.html" style="color:var(--accent);font-weight:600;text-decoration:none;">Портфолио</a> · <a href="Sasha_Urbanovich_ArtDirector_Product.pdf" target="_blank" style="color:var(--accent);font-weight:600;text-decoration:none;">Резюме PDF</a></div>
+        <div class="sub">Александра Урбанович · Обновлено: 27.12.2026 21:42 · <a href="index.html" style="color:var(--accent);font-weight:600;text-decoration:none;">Портфолио</a> · <a href="Sasha_Urbanovich_ArtDirector_Product.pdf" target="_blank" style="color:var(--accent);font-weight:600;text-decoration:none;">Резюме PDF</a></div>
       </div>
       <div class="tabs">
-        <button class="tab-btn" onclick="openTab('tab1', this)">1. Каналы и источники</button>
-        <button class="tab-btn" onclick="openTab('tab2', this)">2. Резюме и Skill-Gap</button>
-        <button class="tab-btn active" onclick="openTab('tab3', this)">3. Воронка и TickTick</button>
+        <button class="tab-btn active" onclick="openTab('tab3', this)">1. Главное и Воронка</button>
+        <button class="tab-btn" onclick="openTab('tab1', this)">2. Каналы и источники</button>
+        <button class="tab-btn" onclick="openTab('tab2', this)">3. Резюме и Skill-Gap</button>
       </div>
     </div>
 
@@ -114,10 +114,21 @@
 
     <div id="tab3" class="tab-pane active">
       <div class="kpis">
-        <div class="kpi"><div class="kpi-lbl">Взято в работу (8+)</div><div class="kpi-val" id="kWork">37</div><div class="kpi-sub">Доска TickTick: 🎨Поиск — Саша</div></div>
-        <div class="kpi"><div class="kpi-lbl">Отклики за период</div><div class="kpi-val" id="kSent">0</div><div class="kpi-sub">Штат + проекты под ключ</div></div>
-        <div class="kpi"><div class="kpi-lbl">Ответы / Скрининги</div><div class="kpi-val" id="kResp">0</div><div class="kpi-sub">Цель конверсии: от 10%</div></div>
+        <div class="kpi"><div class="kpi-lbl">Взято в работу (8+)</div><div class="kpi-val" id="kWork">37</div><div class="kpi-sub">Из 37 разобранных (100%)</div></div>
+        <div class="kpi"><div class="kpi-lbl">Отклики отправлены</div><div class="kpi-val" id="kSent">0</div><div class="kpi-sub">Конверсия из 8+: 0%</div></div>
+        <div class="kpi"><div class="kpi-lbl">Ответы / Скрининги</div><div class="kpi-val" id="kResp">0</div><div class="kpi-sub">Конверсия: 0% (цель от 10%)</div></div>
         <div class="kpi"><div class="kpi-lbl">Офферы / Проекты</div><div class="kpi-val" id="kOff">0</div><div class="kpi-sub">Фокус: 150-300 тыс. руб.</div></div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="card" style="margin-bottom:0;border-left:4px solid var(--accent);">
+          <div class="card-head"><h2>Что делать сейчас</h2><span class="card-note">Приоритеты</span></div>
+          <ul style="margin:0;padding-left:18px;font-size:0.86rem;line-height:1.55;"><li style='margin-bottom:6px;'><strong>Ждут отклика (8+ рейтинг, 37 шт.):</strong> <b>9.5</b> MODI — <a href="https://hh.ru/vacancy/140354341" target="_blank" rel="noopener">Дизайнер упаковки СТМ (федеральная сеть)</a>; <b>9.5</b> QHARISMA — <a href="https://hh.ru/vacancy/140539341" target="_blank" rel="noopener">Старший дизайнер направления печати и упаковки</a>; <b>9</b> PHOTOBOOKS.STORE — <a href="https://hh.ru/vacancy/140725736" target="_blank" rel="noopener">Руководитель отдела дизайна (удаленка)</a> ...</li></ul>
+        </div>
+        <div class="card" style="margin-bottom:0;border-left:4px solid #d97706;">
+          <div class="card-head"><h2>Узкие места и победы</h2><span class="card-note">Диагностика</span></div>
+          <ul style="margin:0;padding-left:18px;font-size:0.86rem;line-height:1.55;"><li style='margin-bottom:6px;'><strong>Лучшие источники:</strong> HH.ru (поиск удаленка + СТМ/упаковка) (25/652), Hirify (поиск РФ + бренд/дизайн) (5/217), @rabotadesign (2/19), @normrabota (1/24)</li><li style='margin-bottom:6px;color:#b91c1c;'><strong>Шумные каналы (0% за 20+ постов):</strong> @designwork_vacansii (0/90), @theyseeku / @ux_jobs / @designer_ru (0/58), @vdhl_good (0/38), @careerspace (0/38) — кандидаты на отключение.</li><li><strong>Узкое место воронки:</strong> из 37 отобранных (8+) отправлено 0 (0%). Остальные 37 висят без отклика.</li></ul>
+        </div>
       </div>
 
       <div class="grid-2">
